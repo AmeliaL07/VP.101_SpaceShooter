@@ -229,7 +229,7 @@ def collision():
       print(f"{ship_.health} hits remaining")
     else:
       print("Player has died (technically)")
-      change_state(dead_state,alive_state)
+      #change_state(dead_state,alive_state)
     
 def increase_score(point_amt): #point increase param
   """Increase player points based on certain condiions"""
@@ -249,13 +249,13 @@ def update_scoretxt():
 #make gameover function -needs to check decrease_health
 def change_state(state,state2):
   """Change gamestate from ALIVE -> DEAD"""
-  if state==False:
+  if state==False and state2==True: #if not dead and are alive
     state=True
     state2=False
-  else:
+  else: #if dead and not alive
     state=False
-    state2=False 
-  print(f"dead={state}")
+    state2=True 
+  print(f"dead_state is currently={state}")
   
 
 
@@ -299,25 +299,19 @@ while keep_playing:
       change_state(dead_state,alive_state)
   
   #screen drawing/display
-  while alive_state:
-    print("eek?")
-    screen.fill((BLACK)) #recolors the screen 
-    screen.blit(scoretxt,scoreRect)
-    draw_player()
+  screen.fill((BLACK)) #recolors the screen 
+  screen.blit(scoretxt,scoreRect)
+  draw_player()
     #Game mechanic calls
-    movement()
-    fire_bullet()
-    create_enemy()  
-    collision()
+  movement()
+  fire_bullet()
+  create_enemy()  
+  collision()
     #Updates & Framerate 
-    update_bullet()
-    update_enemy()
-    pygame.display.update()
-    clock.tick(60)
-  while dead_state:
-    screen.fill((RED))
-    pygame.display.update() 
-    clock.tick(60)
+  update_bullet()
+  update_enemy()
+  pygame.display.update()
+  clock.tick(60)
 
 #for later
   """while dead_state:
