@@ -27,10 +27,10 @@ cooldown_cb=0
 cooldown_ce=0
 #txt font
 SCOREFONT=pygame.font.SysFont("Comic Sans MS",40) #sets font styke/size
-#states
+#statesx
 dead_state=True #WHILE the players dead
 menu_state=False #Start menu, WHILE the game hasnt started yet
-alive_state=True #WHILE the player is moving/playing   | set back to false
+alive_state=False #WHILE the player is moving/playing   | set back to false
 
 
 
@@ -211,7 +211,7 @@ def collision():
   player_hit=pygame.sprite.groupcollide(ships_sprite,enemies_sprite,False,True,pygame.sprite.collide_rect)
 
   if enemy_hit:
-    #print(f"Bullet hit, enemy #{len(enemies_sprite)} terminated")
+    #print(f"Bullet hit, enemyx #{len(enemies_sprite)} terminated")
     increase_score(10)
     update_scoretxt()
     #print(f"Player has {ship_.get_points()} points")
@@ -229,7 +229,7 @@ def collision():
       print(f"{ship_.health} hits remaining")
     else:
       print("Player has died (technically)")
-      change_state(dead_state)
+      change_state(dead_state,alive_state)
     
 def increase_score(point_amt): #point increase param
   """Increase player points based on certain condiions"""
@@ -247,12 +247,14 @@ def update_scoretxt():
   
 
 #make gameover function -needs to check decrease_health
-def change_state(state):
+def change_state(state,state2):
   """Change gamestate from ALIVE -> DEAD"""
   if state==False:
     state=True
+    state2=False
   else:
-    state=False 
+    state=False
+    state2=False 
   print(f"dead={state}")
   
 
@@ -294,14 +296,14 @@ while keep_playing:
       event.type == pygame.QUIT
       keep_playing = False
     elif keyinpt[pygame.K_c]:
-      change_state(dead_state)
+      change_state(dead_state,alive_state)
   
   #screen drawing/display
-  if alive_state:
+  while alive_state:
+    print("eek?")
     screen.fill((BLACK)) #recolors the screen 
     screen.blit(scoretxt,scoreRect)
     draw_player()
-      
     #Game mechanic calls
     movement()
     fire_bullet()
@@ -312,9 +314,10 @@ while keep_playing:
     update_enemy()
     pygame.display.update()
     clock.tick(60)
-  elif dead_state:
+  while dead_state:
     screen.fill((RED))
     pygame.display.update() 
+    clock.tick(60)
 
 #for later
   """while dead_state:
