@@ -28,9 +28,9 @@ cooldown_ce=0
 #txt font
 SCOREFONT=pygame.font.SysFont("Comic Sans MS",40) #sets font styke/size
 #statesx
-dead_state=True #WHILE the players dead
+dead_state=False #WHILE the players dead
 menu_state=False #Start menu, WHILE the game hasnt started yet
-alive_state=False #WHILE the player is moving/playing   | set back to false
+alive_state=True #WHILE the player is moving/playing   | set back to false
 
 
 
@@ -229,7 +229,8 @@ def collision():
       print(f"{ship_.health} hits remaining")
     else:
       print("Player has died (technically)")
-      #change_state(dead_state,alive_state)
+      kill_player()
+      
     
 def increase_score(point_amt): #point increase param
   """Increase player points based on certain condiions"""
@@ -247,16 +248,32 @@ def update_scoretxt():
   
 
 #make gameover function -needs to check decrease_health
-def change_state(state,state2):
-  """Change gamestate from ALIVE -> DEAD"""
-  if state==False and state2==True: #if not dead and are alive
-    state=True
-    state2=False
-  else: #if dead and not alive
-    state=False
-    state2=True 
-  print(f"dead_state is currently={state}")
-  
+"""def game_over"""
+
+def kill_player():
+  """Automatically kill the player and switch game_state to dead"""
+  global dead_state
+  global alive_state
+  print("im running")
+  dead_state=True 
+  alive_state=False   
+  print(f"dead_state is currently={dead_state}")
+
+def revive_player():
+  """Bring back the player and switch game_state to alive"""
+  global dead_state
+  global alive_state
+  print("im running")
+  dead_state=False
+  alive_state=True   
+  print(f"alive_state is currently={dead_state}")
+
+def check_state():
+  """do the variables actually change"""
+  if alive_state: #tru
+      print("Im alive!")
+  elif alive_state==False:
+    print("Im DEAD")
 
 
 #screen & dimensions 
@@ -295,21 +312,33 @@ while keep_playing:
     if keyinpt[pygame.K_x]:
       event.type == pygame.QUIT
       keep_playing = False
+    elif keyinpt[pygame.K_r]:
+      kill_player()
+    elif keyinpt[pygame.K_s]:
+      revive_player()
     elif keyinpt[pygame.K_c]:
-      change_state(dead_state,alive_state)
+      check_state()
+      #change_state(dead_state,alive_state)
   
+  if alive_state:
   #screen drawing/display
-  screen.fill((BLACK)) #recolors the screen 
-  screen.blit(scoretxt,scoreRect)
-  draw_player()
+    screen.fill(BLACK) #recolors the screen 
+    screen.blit(scoretxt,scoreRect)
+    draw_player()
     #Game mechanic calls
-  movement()
-  fire_bullet()
-  create_enemy()  
-  collision()
+    movement()
+    fire_bullet()
+    create_enemy()  
+    collision()
     #Updates & Framerate 
-  update_bullet()
-  update_enemy()
+    update_bullet()
+    update_enemy()
+
+  if dead_state:
+    screen.fill(RED)
+
+  
+  
   pygame.display.update()
   clock.tick(60)
 
