@@ -27,7 +27,7 @@ cooldown_cb=0
 cooldown_ce=0
 #txt font
 SCOREFONT=pygame.font.SysFont("Comic Sans MS",40) #sets font styke/size
-#statesx
+#states
 dead_state=False #WHILE the players dead
 menu_state=False #Start menu, WHILE the game hasnt started yet
 alive_state=True #WHILE the player is moving/playing   | set back to false
@@ -227,9 +227,12 @@ def collision():
     update_scoretxt()
     if ship_.health>=0:
       print(f"{ship_.health} hits remaining")
+    elif ship_.points<0:
+      game_over()
     else:
       print("Player has died (technically)")
-      kill_player()
+      game_over()
+    
       
     
 def increase_score(point_amt): #point increase param
@@ -248,16 +251,16 @@ def update_scoretxt():
   
 
 #make gameover function -needs to check decrease_health
-"""def game_over"""
+
+
 
 def kill_player():
   """Automatically kill the player and switch game_state to dead"""
   global dead_state
   global alive_state
-  print("im running")
   dead_state=True 
   alive_state=False   
-  print(f"dead_state is currently={dead_state}")
+  #print(f"dead_state is currently={dead_state}")
 
 def revive_player():
   """Bring back the player and switch game_state to alive"""
@@ -267,6 +270,13 @@ def revive_player():
   dead_state=False
   alive_state=True   
   print(f"alive_state is currently={dead_state}")
+
+def game_over():
+  """When the game ends this happens"""
+  kill_player()
+  ship_.set_color(WHITE)
+  ship_.set_points(0)
+  print(ship_.points)
 
 def check_state():
   """do the variables actually change"""
@@ -312,13 +322,13 @@ while keep_playing:
     if keyinpt[pygame.K_x]:
       event.type == pygame.QUIT
       keep_playing = False
-    elif keyinpt[pygame.K_r]:
+    elif keyinpt[pygame.K_k]:
       kill_player()
-    elif keyinpt[pygame.K_s]:
+    elif keyinpt[pygame.K_r]:
       revive_player()
     elif keyinpt[pygame.K_c]:
       check_state()
-      #change_state(dead_state,alive_state)
+      
   
   if alive_state:
   #screen drawing/display
@@ -336,6 +346,9 @@ while keep_playing:
 
   if dead_state:
     screen.fill(RED)
+    draw_player()
+    movement()
+    scoretxt=SCOREFONT.render(f"GAMEOVER",True,WHITE)
 
   
   
