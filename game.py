@@ -30,7 +30,7 @@ SCOREFONT=pygame.font.SysFont("Comic Sans MS",40) #sets font styke/size
 #states
 dead_state=False #WHILE the players dead
 menu_state=False #Start menu, WHILE the game hasnt started yet
-alive_state=True #WHILE the player is moving/playing   | set back to false
+alive_state=True #WHILE the player is moving/playing
 
 
 
@@ -227,11 +227,13 @@ def collision():
     update_scoretxt()
     if ship_.health>=0:
       print(f"{ship_.health} hits remaining")
-    elif ship_.points<0:
-      game_over()
     else:
-      print("Player has died (technically)")
+        print("Player has died (technically)")
+        game_over()
+    
+    if ship_.points<0:
       game_over()
+
     
       
     
@@ -249,11 +251,6 @@ def update_scoretxt():
   """Updating score txt and such"""
   scoretxt=SCOREFONT.render(f"Current Score: {ship_.points}",True,WHITE)
   
-
-#make gameover function -needs to check decrease_health
-
-
-
 def kill_player():
   """Automatically kill the player and switch game_state to dead"""
   global dead_state
@@ -266,25 +263,27 @@ def revive_player():
   """Bring back the player and switch game_state to alive"""
   global dead_state
   global alive_state
-  print("im running")
   dead_state=False
   alive_state=True   
-  print(f"alive_state is currently={dead_state}")
+  #print(f"alive_state is currently={dead_state}")
 
 def game_over():
   """When the game ends this happens"""
   kill_player()
+  final_score=ship_.points
   ship_.set_color(WHITE)
   ship_.set_points(0)
+  print(f"You had gained {final_score} points total")
   print(ship_.points)
 
 def check_state():
-  """do the variables actually change"""
+  """do the variables actually change?"""
   if alive_state: #tru
       print("Im alive!")
   elif alive_state==False:
     print("Im DEAD")
-
+  else:
+    print("Waiting to play...")
 
 #screen & dimensions 
 screen = pygame.display.set_mode((screen_width, screen_height)) 
@@ -346,22 +345,16 @@ while keep_playing:
 
   if dead_state:
     screen.fill(RED)
-    draw_player()
-    movement()
     scoretxt=SCOREFONT.render(f"GAMEOVER",True,WHITE)
+    screen.blit(scoretxt,scoreRect)
 
-  
-  
+  if menu_state:
+    screen.fill(WHITE)
+    if keyinpt[pygame.K_0]:
+      revive_player()
+    
   pygame.display.update()
   clock.tick(60)
-
-#for later
-  """while dead_state:
-    pass
-  while menu_state:
-    pass
-  while alive_state:
-    pass"""
 
 #quits the pygame module 
 pygame.quit() 
