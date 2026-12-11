@@ -234,9 +234,6 @@ def collision():
     if ship_.points<0:
       game_over()
 
-    
-      
-    
 def increase_score(point_amt): #point increase param
   """Increase player points based on certain condiions"""
   ship_.points+=point_amt
@@ -270,8 +267,8 @@ def revive_player():
 def game_over():
   """When the game ends this happens"""
   kill_player()
-  final_score=ship_.points
-  ship_.set_color(WHITE)
+
+  final_score=ship_.points #saving the players score
   ship_.set_points(0)
   print(f"You had gained {final_score} points total")
   print(ship_.points)
